@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Mermaid.js for Professional Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'neutral',
+            securityLevel: 'loose',
+            fontFamily: 'Inter'
+        });
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .ascii-block {
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre;
+            direction: ltr;
+            text-align: left;
+            background: #1e293b;
+            color: #cbd5e1;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            line-height: 1.2;
+            overflow-x: auto;
+        }
+
+        .mermaid-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            border: 1px solid #e2e8f0;
+            margin: 1.5rem 0;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .pro-note {
+            border-left: 4px solid #2563eb;
+            background: #f0f7ff;
+        }
+
+        .story-box {
+            border-left: 4px solid #10b981;
+            background: #f0fdf4;
+        }
+
+        .section-anchor {
+            scroll-margin-top: 100px;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 leading-relaxed">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="database" class="text-blue-600 w-8 h-8"></i>
+                    <span class="text-xl font-black tracking-tighter"><span class="text-blue-600">DB</span></span>
+                </div>
+                <div class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600">
+                    <a href="#intro" class="hover:text-blue-600 transition">DB vs FS</a>
+                    <a href="#types" class="hover:text-blue-600 transition">DB Types</a>
+                    <a href="#diagrams" class="hover:text-blue-600 transition">Diagrams</a>
+                    <a href="#entities" class="hover:text-blue-600 transition">Entities</a>
+                    <a href="#attributes" class="hover:text-blue-600 transition">Attributes</a>
+                    <a href="#relations" class="hover:text-blue-600 transition">Relationships</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-4 bg-white border-b border-slate-100 shadow-sm">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-black mb-8 leading-tight">
+                The Comprehensive Guide to <br>
+                <span class="text-blue-600">Database Engineering (ERD)</span>
+            </h1>
+            <p class="text-xl text-slate-500 max-w-3xl mx-auto mb-10 leading-loose">
+                A professional architectural guide explaining the journey of data from simple files to complex
+                structural schemas, with visual and programmatic representations for every element.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#intro"
+                    class="bg-blue-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-blue-700 transition shadow-xl shadow-blue-200">Start
+                    Deep Learning</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-20 space-y-32">
+
+        <!-- 1. DB vs FS -->
+        <section id="intro" class="section-anchor">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="p-4 bg-blue-100 rounded-2xl text-blue-600">
+                    <i data-lucide="git-branch" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-4xl font-black">1. Evolution: Database vs File System</h2>
+            </div>
+
+            <div class="pro-note p-8 rounded-2xl mb-12">
+                <h3 class="text-2xl font-bold mb-4">Why do we need Databases? 🗄️</h3>
+                <p class="text-lg text-slate-700 mb-4">
+                    In the early days of computing, data was stored in simple files (File Systems), much like saving an
+                    Excel file today. As businesses grew, this approach turned into a technical nightmare. Databases
+                    (DB) emerged as a "centralized" solution aimed not just at storing data, but managing it
+                    intelligently and protecting it from corruption and loss.
+                </p>
+            </div>
+
+            <div class="space-y-12">
+                <h3 class="text-2xl font-bold border-b pb-2">The Six Fundamental Differences ⚖️</h3>
+
+                <div class="grid gap-8">
+                    <div class="flex gap-6">
+                        <div class="text-3xl text-blue-600 font-black">01</div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-2">Data Redundancy 📂</h4>
+                            <p class="text-slate-600">In a File System, an employee's name might be recorded in a
+                                "Payroll" file and a "Projects" file separately. In a Database, the employee is recorded
+                                once, and all other records link to that single instance, saving space and preventing
+                                errors.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div class="text-3xl text-blue-600 font-black">02</div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-2">Data Inconsistency 🗄️</h4>
+                            <p class="text-slate-600">If an employee changes their address, you must manually update
+                                every file in an FS. If you miss one, you have conflicting data. In a DB, updating once
+                                reflects across the entire system instantly.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div class="text-3xl text-blue-600 font-black">03</div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-2">Data Isolation 📂</h4>
+                            <p class="text-slate-600">Data in files is often scattered across different formats and
+                                locations, making it extremely difficult to link data together for comprehensive
+                                reports.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div class="text-3xl text-blue-600 font-black">04</div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-2">Concurrent Access Anomalies 🗄️</h4>
+                            <p class="text-slate-600">If two people try to edit the same file in an FS simultaneously,
+                                one person's changes might be lost. Databases use "Locking" mechanisms to ensure every
+                                transaction is completed safely without interference.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div class="text-3xl text-blue-600 font-black">05</div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-2">Data Security 📂</h4>
+                            <p class="text-slate-600">In File Systems, permissions are usually "all or nothing" for the
+                                file. In Databases, you can allow a user to see "Employee Name" but restrict them from
+                                seeing "Salary" in the same record.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div class="text-3xl text-blue-600 font-black">06</div>
+                        <div>
+                            <h4 class="font-bold text-xl mb-2">Search and Querying 🗄️</h4>
+                            <p class="text-slate-600">Searching in files requires reading every line manually (Linear
+                                Search). Databases use "Indexing," which allows access to specific info among millions
+                                of records in milliseconds.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 overflow-x-auto bg-white rounded-3xl border border-slate-200 shadow-md">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-900 text-white">
+                            <tr>
+                                <th class="p-5">Metric 🔍</th>
+                                <th class="p-5">File System (FS) 📂</th>
+                                <th class="p-5">Database (DBMS) 🗄️</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-5 font-bold">Redundancy</td>
+                                <td class="p-5 text-slate-500">High & Uncontrolled</td>
+                                <td class="p-5 text-blue-600 font-bold">Highly Controlled</td>
+                            </tr>
+                            <tr>
+                                <td class="p-5 font-bold">Consistency</td>
+                                <td class="p-5 text-slate-500">Weak (Inconsistent)</td>
+                                <td class="p-5 text-blue-600 font-bold">Very High (Consistent)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-5 font-bold">Security</td>
+                                <td class="p-5 text-slate-500">File-level only</td>
+                                <td class="p-5 text-blue-600 font-bold">Field-level granularity</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Types -->
+        <section id="types" class="section-anchor">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="p-4 bg-purple-100 rounded-2xl text-purple-600">
+                    <i data-lucide="layers" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-4xl font-black">2. Database Types</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                    <h3 class="text-2xl font-black mb-6 flex items-center gap-2 text-blue-600">
+                        <i data-lucide="table-2"></i> SQL (Relational)
+                    </h3>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Based on organized tables (rows and columns) and fixed relationships. Best for financial data
+                        and systems requiring high precision.
+                    </p>
+                    <div class="space-y-4">
+                        <p class="font-bold">Popular Examples 🚀:</p>
+                        <div class="flex gap-3 flex-wrap">
+                            <span
+                                class="bg-blue-50 text-blue-700 px-4 py-2 rounded-lg font-bold border border-blue-100">MySQL</span>
+                            <span
+                                class="bg-blue-50 text-blue-700 px-4 py-2 rounded-lg font-bold border border-blue-100">PostgreSQL</span>
+                            <span
+                                class="bg-blue-50 text-blue-700 px-4 py-2 rounded-lg font-bold border border-blue-100">SQL
+                                Server</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                    <h3 class="text-2xl font-black mb-6 flex items-center gap-2 text-purple-600">
+                        <i data-lucide="file-json"></i> NoSQL (Non-relational)
+                    </h3>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Features extreme flexibility without fixed schemas. Best for Big Data, social media platforms,
+                        and rapid development cycles.
+                    </p>
+                    <div class="space-y-4">
+                        <p class="font-bold">Popular Examples 🚀:</p>
+                        <div class="flex gap-3 flex-wrap">
+                            <span
+                                class="bg-purple-50 text-purple-700 px-4 py-2 rounded-lg font-bold border border-purple-100">MongoDB</span>
+                            <span
+                                class="bg-purple-50 text-purple-700 px-4 py-2 rounded-lg font-bold border border-purple-100">Redis</span>
+                            <span
+                                class="bg-purple-50 text-purple-700 px-4 py-2 rounded-lg font-bold border border-purple-100">Cassandra</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Diagrams -->
+        <section id="diagrams" class="section-anchor">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="p-4 bg-emerald-100 rounded-2xl text-emerald-600">
+                    <i data-lucide="map-pin" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-4xl font-black">3. Visual Language: Diagrams</h2>
+            </div>
+
+            <div class="pro-note p-8 rounded-2xl mb-12">
+                <p class="text-lg text-slate-700 leading-loose">
+                    A **Diagram** is more than just a drawing; it is the "common language" between the Designer and the
+                    Developer. The designer maps out how the data will look, and the developer uses this to build the
+                    actual code. Without a diagram, a project often falls into chaos.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200">
+                    <h4 class="font-bold text-xl mb-4 text-emerald-600">ERD (Entity-Relationship Diagram)</h4>
+                    <p class="text-slate-500 text-sm">A conceptual schema focusing on entities and the relationships
+                        between them in a simplified architectural style.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-200">
+                    <h4 class="font-bold text-xl mb-4 text-emerald-600">Schema Diagram</h4>
+                    <p class="text-slate-500 text-sm">An implementation-level schema focusing on actual table names,
+                        data types (Int, Varchar), and keys.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Entities -->
+        <section id="entities" class="section-anchor">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="p-4 bg-amber-100 rounded-2xl text-amber-600">
+                    <i data-lucide="user-plus" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-4xl font-black">4. Entities Deep Dive 🎭</h2>
+            </div>
+
+            <div class="space-y-20">
+                <!-- Strong Entity -->
+                <div class="bg-white p-10 rounded-[3rem] border border-slate-200 shadow-sm">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-600 flex items-center gap-2">Strong Entity 💪</h3>
+                    <p class="text-slate-600 mb-10 leading-relaxed">
+                        An independent entity whose existence does not depend on any other entity. It has a unique
+                        identity (Primary Key) that clearly distinguishes every record. It is represented by a
+                        **single-border rectangle**.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <div>
+                            <p class="text-sm font-bold mb-3 text-slate-400 uppercase tracking-widest">1. ASCII
+                                Representation</p>
+                            <div class="ascii-block">
+                                +-----------------------+
+                                | STUDENT |
+                                +-----------------------+
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold mb-3 text-slate-400 uppercase tracking-widest">2. Mermaid Syntax
+                            </p>
+                            <div class="mermaid-container">
+                                <div class="mermaid">
+                                    erDiagram
+                                    STUDENT {
+                                    int student_id PK
+                                    string name
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weak Entity -->
+                <div class="bg-white p-10 rounded-[3rem] border border-slate-200 shadow-sm">
+                    <h3 class="text-2xl font-bold mb-6 text-amber-600 flex items-center gap-2">Weak Entity 👶</h3>
+                    <p class="text-slate-600 mb-10 leading-relaxed">
+                        A dependent entity that cannot exist without an "Owner" entity. It does not have a complete
+                        identity and needs the Primary Key of its owner for identification. It is represented by a
+                        **double-border rectangle**.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <div>
+                            <p class="text-sm font-bold mb-3 text-slate-400 uppercase tracking-widest">1. ASCII
+                                Representation</p>
+                            <div class="ascii-block">
+                                +=======================+
+                                | DEPENDENT |
+                                +=======================+
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold mb-3 text-slate-400 uppercase tracking-widest">2. Mermaid Syntax
+                            </p>
+                            <div class="mermaid-container">
+                                <div class="mermaid">
+                                    erDiagram
+                                    EMPLOYEE ||--o{ DEPENDENT : "has"
+                                    DEPENDENT {
+                                    string dep_name
+                                    string relationship
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Attributes -->
+        <section id="attributes" class="section-anchor">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="p-4 bg-rose-100 rounded-2xl text-rose-600">
+                    <i data-lucide="tag" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-4xl font-black">5. Anatomy of Attributes 🏷️</h2>
+            </div>
+
+            <div class="grid gap-12">
+                <!-- Table of Attributes -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b-2">
+                                <th class="p-4">Type 📋</th>
+                                <th class="p-4">Detailed Explanation 🖋️</th>
+                                <th class="p-4">Visual Representation (ASCII) 🎨</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            <tr>
+                                <td class="p-4 font-bold text-rose-600">Key Attribute 🔑</td>
+                                <td class="p-4">A unique characteristic that identifies a record (e.g., SSN).</td>
+                                <td class="p-4">
+                                    <div class="ascii-block text-xs">( <u>ID</u> )</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-rose-600">Composite Attribute 🧩</td>
+                                <td class="p-4">Made up of smaller attributes (e.g., Name: First, Last).</td>
+                                <td class="p-4">
+                                    <div class="ascii-block text-xs">( Name )---(First,Last)</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-rose-600">Multi-valued 📱</td>
+                                <td class="p-4">An entity can have multiple values for this (e.g., Phone Numbers).</td>
+                                <td class="p-4">
+                                    <div class="ascii-block text-xs">(( Phones ))</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-rose-600">Derived Attribute ⏳</td>
+                                <td class="p-4">Calculated from another attribute, not stored (e.g., Age from DOB).</td>
+                                <td class="p-4">
+                                    <div class="ascii-block text-xs">( - - Age - - )</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Professional Attribute Mermaid -->
+                <div class="mermaid-container">
+                    <h4 class="text-center font-bold mb-6">Comprehensive Attribute Diagram (Mermaid)</h4>
+                    <div class="mermaid">
+                        erDiagram
+                        USER {
+                        int user_id PK "Key (Underlined)"
+                        string name "Simple"
+                        string email "Unique"
+                        date dob "Stored"
+                        int age "Derived (Dashed/Logic)"
+                        string phones "Multi-valued (New Table)"
+                        }
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Relationships -->
+        <section id="relations" class="section-anchor">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="p-4 bg-indigo-100 rounded-2xl text-indigo-600">
+                    <i data-lucide="share-2" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-4xl font-black">6. The Language of Relationships 🤝</h2>
+            </div>
+
+            <div class="space-y-16">
+                <!-- 1:1 Story -->
+                <div class="story-box p-10 rounded-[3rem] shadow-sm">
+                    <h3 class="text-2xl font-black mb-4 flex items-center gap-2 text-indigo-700">1 : 1 - One-to-One</h3>
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <p class="font-bold mb-4 text-emerald-800">📖 Story: The Citizen and the Passport</p>
+                            <p class="text-slate-600 leading-relaxed mb-6">
+                                In the land of "Security," laws are strict. Every citizen has exactly one identity and
+                                exactly one passport. Conversely, a passport cannot belong to two people. It is an
+                                "exclusive" relationship used when we want to separate sensitive data from the main
+                                table.
+                            </p>
+                            <div class="ascii-block text-sm">
+                                [ Citizen ] ----< Passport_ID>---- [ Passport ]
+                            </div>
+                        </div>
+                        <div class="mermaid-container">
+                            <div class="mermaid">
+                                erDiagram
+                                CITIZEN ||--|| PASSPORT : "has"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1:N Story -->
+                <div class="story-box p-10 rounded-[3rem] shadow-sm">
+                    <h3 class="text-2xl font-black mb-4 flex items-center gap-2 text-indigo-700">1 : N - One-to-Many
+                    </h3>
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <p class="font-bold mb-4 text-emerald-800">📖 Story: The Mother and her Children</p>
+                            <p class="text-slate-600 leading-relaxed mb-6">
+                                Imagine a family system; one Mother (one) can have several children (many), but every
+                                child in this system belongs to exactly one mother. This relationship is the "backbone"
+                                of databases, used to link Departments to Employees or Customers to Orders.
+                            </p>
+                            <div class="ascii-block text-sm">
+                                [ Mother ] ----< Mother_Of>----{ [ Children ]
+                            </div>
+                        </div>
+                        <div class="mermaid-container">
+                            <div class="mermaid">
+                                erDiagram
+                                DEPARTMENT ||--o{ EMPLOYEE : "employs"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- M:N Story -->
+                <div class="story-box p-10 rounded-[3rem] shadow-sm">
+                    <h3 class="text-2xl font-black mb-4 flex items-center gap-2 text-indigo-700">M : N - Many-to-Many
+                    </h3>
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <p class="font-bold mb-4 text-emerald-800">📖 Story: Students and Courses</p>
+                            <p class="text-slate-600 leading-relaxed mb-6">
+                                At "Future University," a student enrolls in 5 courses, and a single course has 50
+                                students enrolled. Everyone is connected to everyone! This complex relationship is
+                                handled in implementation by creating a "Junction Table" to resolve the overlap.
+                            </p>
+                            <div class="ascii-block text-sm">
+                                [ Student ] }---< Enrolls>---{ [ Course ]
+                            </div>
+                        </div>
+                        <div class="mermaid-container">
+                            <div class="mermaid">
+                                erDiagram
+                                STUDENT }|--|{ COURSE : "enrolls"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECAP -->
+        <section id="recap"
+            class="bg-slate-900 text-white p-16 rounded-[4rem] text-center shadow-2xl relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-4xl font-black mb-10">Journey Summary (RECAP) 🏁</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+                    <div class="bg-white/10 p-6 rounded-2xl border border-white/20">
+                        <h4 class="font-bold mb-2 text-blue-400">Foundation 📂</h4>
+                        <p class="text-sm">We left File Systems (FS) to escape redundancy and inconsistency, choosing
+                            Databases (DB) for security and speed.</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl border border-white/20">
+                        <h4 class="font-bold mb-2 text-amber-400">Entities 🎭</h4>
+                        <p class="text-sm">Strong entities are independent; Weak entities are dependent and protected by
+                            double borders.</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl border border-white/20">
+                        <h4 class="font-bold mb-2 text-rose-400">Attributes 🏷️</h4>
+                        <p class="text-sm">Keys distinguish, dashed ovals derive, and double ovals list multiple values
+                            of data.</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl border border-white/20">
+                        <h4 class="font-bold mb-2 text-indigo-400">Relationships 🤝</h4>
+                        <p class="text-sm">The language of connection via diamonds, telling stories of how system
+                            elements interact.</p>
+                    </div>
+                </div>
+                <p class="mt-12 text-slate-400 italic">Congratulations! You now understand Database Engineering with a
+                    professional architectural perspective. 🚀</p>
+            </div>
+            <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-12 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-center gap-2 mb-4">
+                <i data-lucide="database" class="text-blue-600"></i>
+                <span class="font-black text-slate-900">Database</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
